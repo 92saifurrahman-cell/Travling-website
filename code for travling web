@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelGo - Explore The World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+    color: #333;
+}
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    color: #087e8b;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 22px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #087e8b;
+}
+
+.hero {
+    height: 500px;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-box input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #055e68;
+}
+
+section {
+    padding: 60px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #087e8b;
+    margin-bottom: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #ddd;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #087e8b;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.about {
+    background: white;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 13px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+footer {
+    background: #12343b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TravelGo</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Explore The World</h1>
+    <p>Discover beautiful places and find your perfect hotel.</p>
+
+    <div class="search-box">
+        <input type="text" id="destination"
+        placeholder="Where do you want to go?">
+
+        <input type="date" id="travelDate">
+
+        <button onclick="searchTravel()">Search</button>
+    </div>
+</div>
+
+<section id="destinations">
+
+    <div class="section-title">
+        <h2>Popular Destinations</h2>
+        <p>Explore amazing places around the world.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600">
+            <div class="card-content">
+                <h3>New York, USA</h3>
+                <p>Discover the beautiful city and its attractions.</p>
+                <span class="price">Explore Now</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600">
+            <div class="card-content">
+                <h3>Dubai, UAE</h3>
+                <p>Experience luxury, shopping and adventure.</p>
+                <span class="price">Explore Now</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600">
+            <div class="card-content">
+                <h3>Paris, France</h3>
+                <p>Enjoy romantic streets and famous landmarks.</p>
+                <span class="price">Explore Now</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=600">
+            <div class="card-content">
+                <h3>Goa, India</h3>
+                <p>Enjoy beaches, sunsets and beautiful nature.</p>
+                <span class="price">Explore Now</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="hotels">
+
+    <div class="section-title">
+        <h2>Popular Hotels</h2>
+        <p>Find comfortable hotels for your next trip.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600">
+            <div class="card-content">
+                <h3>Luxury Beach Resort</h3>
+                <p>⭐ 4.8 Rating | Swimming Pool</p>
+                <p class="price">₹5,000 / Night</p>
+                <button onclick="bookHotel('Luxury Beach Resort')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600">
+            <div class="card-content">
+                <h3>Grand Palace Hotel</h3>
+                <p>⭐ 4.6 Rating | Free Wi-Fi</p>
+                <p class="price">₹3,500 / Night</p>
+                <button onclick="bookHotel('Grand Palace Hotel')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600">
+            <div class="card-content">
+                <h3>Mountain View Resort</h3>
+                <p>⭐ 4.7 Rating | Mountain View</p>
+                <p class="price">₹4,000 / Night</p>
+                <button onclick="bookHotel('Mountain View Resort')">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About TravelGo</h2>
+    </div>
+
+    <p>
+        TravelGo is a travel information website.
+        Our goal is to help people discover beautiful
+        destinations, explore hotels and plan memorable
+        trips around the world.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have a question? Send us a message.</p>
+    </div>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required><br>
+        <input type="email" placeholder="Your Email" required><br>
+        <textarea placeholder="Your Message" rows="5" required></textarea><br>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 TravelGo. All Rights Reserved.</p>
+    <p>Explore More. Travel More. Live More.</p>
+</footer>
+
+<script>
+function searchTravel() {
+    let place = document.getElementById("destination").value;
+
+    if (place.trim() === "") {
+        alert("Please enter a destination!");
+    } else {
+        alert("You searched for: " + place);
+    }
+}
+
+function bookHotel(hotel) {
+    alert("You selected " + hotel +
+    ". Online booking is not available yet.");
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+    alert("Thank you! Your message has been submitted.");
+}
+</script>
+
+</body>
+</html>
